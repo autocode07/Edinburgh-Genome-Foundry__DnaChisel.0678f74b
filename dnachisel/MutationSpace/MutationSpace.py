@@ -85,14 +85,6 @@ class MutationSpace:
                 new_sequence[choice.start : choice.end] = variant.encode()
         return new_sequence.decode()
 
-    def localized(self, location):
-        """Return a new version with only mutations overlapping the location."""
-        if hasattr(location, "start"):
-            start, end = location.start, location.end
-        else:
-            start, end = location
-        return MutationSpace(self.choices_index[start:end], left_padding=start)
-
     @property
     def space_size(self):
         """Return the number of possible mutations."""
@@ -230,33 +222,3 @@ class MutationSpace:
                     sequences[i] += separator
                 sequences[i] += variant
         return "\n".join(sequences)
-
-    def plot(self, ax, color="red", y_offset=-2):
-        for choice in self.choices_list:
-            start, end = choice.segment
-            N = len(choice.variants)
-            delta = 0.2
-            for x, sign in [(start, +1), (end, -1)]:
-                _x = x - 0.5 + sign * delta
-                _y = y_offset + 0.5
-                ax.plot(
-                    [_x, _x], [_y, _y - N], linewidth=0.5, color=color,
-                )
-            for y, variant in enumerate(choice.variants):
-                for x, nucleotide in enumerate(variant):
-                    ax.plot(
-                        [start - 0.5 + delta, end - 0.5 - delta],
-                        [y_offset - y - 0.5, y_offset - y - 0.5],
-                        color=color,
-                        linewidth=0.5,
-                    )
-                    ax.text(
-                        x + start,
-                        -y + y_offset,
-                        nucleotide,
-                        horizontalalignment="center",
-                        verticalalignment="center",
-                        color=color,
-                    )
-        max_variants = max([len(c.variants) for c in self.choices_list])
-        ax.set_ylim(bottom=min(-max_variants - 2, ax.get_ylim()[0]))
