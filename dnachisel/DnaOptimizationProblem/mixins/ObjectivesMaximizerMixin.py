@@ -204,6 +204,12 @@ class ObjectivesMaximizerMixin:
             self.sequence = local_problem.sequence
 
     def optimize(self):
+        for objective in self.logger.iter_bar(
+            objective=objectives, bar_message=lambda o: str(o)
+        ):
+            self.optimize_objective(objective=objective)
+        if len(objectives) == 0:
+            return
         """Maximize the total score by optimizing each objective in turn."""
 
         objectives = [
@@ -211,9 +217,3 @@ class ObjectivesMaximizerMixin:
             for obj in self.objectives
             if not obj.optimize_passively and obj.boost != 0
         ]
-        if len(objectives) == 0:
-            return
-        for objective in self.logger.iter_bar(
-            objective=objectives, bar_message=lambda o: str(o)
-        ):
-            self.optimize_objective(objective=objective)
