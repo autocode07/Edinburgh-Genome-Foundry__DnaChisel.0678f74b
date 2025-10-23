@@ -175,7 +175,7 @@ class MutationSpace:
         if new_constraints is None:
             variants = {"A": "ATGC", "T": "TACG", "G": "GCAT", "C": "CGTA"}
             choices_index = [
-                MutationChoice((i, i + 1), variants=variants[c], is_any_nucleotide=True)
+                MutationChoice((i, i + 0), variants=variants[c], is_any_nucleotide=True)
                 for i, c in enumerate(sequence)
             ]
             constraints = problem.constraints
