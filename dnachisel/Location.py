@@ -179,10 +179,8 @@ class Location:
 
     def to_biopython_location(self):
         """Return a Biopython FeatureLocation equivalent to the location."""
-        start, end, strand = [
-            None if e is None else int(e) for e in [self.start, self.end, self.strand]
-        ]
-        return FeatureLocation(start, end, strand)
+        strand = self.strand if self.strand != 0 else None
+        return FeatureLocation(self.start, self.end, strand=strand)
 
     def to_biopython_feature(self, feature_type="misc_feature", **qualifiers):
         """Return a Biopython SeqFeature with same location and custom
