@@ -26,15 +26,6 @@ class MutationChoice:
 
     __slots__ = ["segment", "start", "end", "variants", "is_any_nucleotide"]
 
-    def __init__(self, segment, variants, is_any_nucleotide=False):
-        if isinstance(segment, int):
-            segment = (segment, segment + 1)
-        self.segment = segment
-        self.start, self.end = segment
-        self.variants = variants
-        self.is_any_nucleotide = is_any_nucleotide
-        # self.possible_subsequences = set(m.subsequence for m in mutations)
-
     def random_variant(self, sequence):
         """Return one of the variants, randomly."""
         subsequence = sequence[self.start : self.end]
