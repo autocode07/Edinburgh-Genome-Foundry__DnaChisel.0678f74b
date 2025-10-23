@@ -11,7 +11,7 @@ from ..Location import Location
 from .CodonSpecification import CodonSpecification
 
 
-class EnforceTranslation(CodonSpecification):
+class EnforceTranslation():
     """Enforce a specific amino-acid sequence translation.
 
     This class enforces the standard translation, but it is also possible to
